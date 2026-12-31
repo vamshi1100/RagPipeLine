@@ -2,20 +2,17 @@ import { loadDucuments } from "./loadDocument.js";
 import { chunkDocument } from './chunkDocument.js';
 import { createEmbeddings } from "./cretaeEmbeddings.js";
 import { storeEmbeddings } from "./storeEmbeddings.js";
-import { embeddingsData } from './embeddings.js'
 import fs from 'node:fs/promises';
 
-const filePath = './src/docs/sam.txt';
-const data = await loadDucuments(filePath);
-// console.log(data)
-const chunks = chunkDocument(data);
-// console.log(chunks)
-// console.log("Total chunks:", chunks.length);
+await indexDocs('./src/docs/sam.txt');
+await indexDocs('./src/docs/elonMusk.txt');
+await indexDocs('./src/docs/messi.txt');
 
-// const embeddings = await createEmbeddings(chunks);
-// console.log(embeddings);
-// console.log("Total embeddings:", embeddings.length);
-const embeddings = embeddingsData;
-await storeEmbeddings(filePath, chunks, embeddings);
-// await fs.writeFile('./embeddings.js', JSON.stringify(embeddings, null, 2), 'utf-8');
+async function indexDocs(filePath) {
+    const data = await loadDucuments(filePath);
+    const chunks = chunkDocument(data);
+    const embeddings = await createEmbeddings(chunks);
+    await storeEmbeddings(filePath, chunks, embeddings);
+    // await fs.writeFile('./embeddings.js', JSON.stringify(embeddings, null, 2), 'utf-8');
+}
 
